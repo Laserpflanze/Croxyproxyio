@@ -54,6 +54,14 @@ railway domain        # generate a public URL
 | `PORT`     | `3000`  | HTTP port (Railway injects this automatically) |
 | `PASSWORD` | *(unset)* | If set, a password page protects the proxy. **Recommended** for a public deployment — open proxies get abused quickly and Railway will bill you for the traffic. |
 
+### Troubleshooting
+
+**`ReferenceError: File is not defined` (undici crash)** — the app is running on Node < 20.
+`cheerio@1.2` depends on `undici@7`, which requires Node 20+. This repo pins Node 22 via
+`package.json > engines` and the `.node-version` file; make sure your deployment picked one of
+those up (redeploy after pushing). You can also force it in Railway by setting the env var
+`NIXPACKS_NODE_VERSION=22`.
+
 ## Local development
 
 ```bash

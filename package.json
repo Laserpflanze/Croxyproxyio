@@ -9,7 +9,7 @@
     "test": "node test/run-tests.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "dependencies": {
     "cheerio": "^1.0.0",
