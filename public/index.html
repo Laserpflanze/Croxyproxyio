@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniProxy — Web Proxy</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, sans-serif;
+    background: radial-gradient(1200px 600px at 70% -10%, #1b2a4a 0%, #0c111b 55%) #0c111b;
+    color: #e8ecf3; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; padding: 24px;
+  }
+  .logo { font-size: 40px; font-weight: 800; letter-spacing: -.5px; margin-bottom: 6px; }
+  .logo span { color: #7c9cff; }
+  .tagline { color: #9aa7bd; margin-bottom: 28px; font-size: 15px; text-align: center; }
+  .card {
+    width: 100%; max-width: 640px; background: #121826; border: 1px solid #232c3d;
+    border-radius: 16px; padding: 24px; box-shadow: 0 16px 50px rgba(0,0,0,.55);
+  }
+  .row { display: flex; gap: 10px; }
+  input {
+    flex: 1; height: 48px; border-radius: 10px; border: 1px solid #2a3242;
+    background: #1a212e; color: #e8ecf3; padding: 0 16px; font-size: 15px; outline: none;
+  }
+  input:focus { border-color: #7c9cff; }
+  button {
+    height: 48px; padding: 0 22px; border-radius: 10px; border: 0; cursor: pointer;
+    background: #7c9cff; color: #0c111b; font-weight: 700; font-size: 15px;
+  }
+  button:hover { filter: brightness(1.1); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip {
+    padding: 8px 14px; border-radius: 999px; background: #1a212e; border: 1px solid #2a3242;
+    color: #c6cfdb; font-size: 13px; cursor: pointer; user-select: none;
+  }
+  .chip:hover { border-color: #7c9cff; color: #e8ecf3; }
+  .foot { margin-top: 26px; color: #6b7890; font-size: 12.5px; text-align: center; line-height: 1.7; }
+  .foot b { color: #9aa7bd; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="logo">⚡ Mini<span>Proxy</span></div>
+  <div class="tagline">Browse the web through this server — pages, scripts, cookies and WebSockets included.</div>
+  <div class="card">
+    <div class="row">
+      <input id="url" type="text" placeholder="Enter a URL, e.g. example.com" autofocus spellcheck="false">
+      <button id="go">Go</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="foot">
+    Supports <b>WebSockets</b> · <b>cookies &amp; logins</b> · <b>JavaScript-heavy sites</b> · <b>HTTPS</b><br>
+    Your own proxy — deployable on <b>Railway</b> in minutes.
+  </div>
+<script>
+  function encUrl(u) {
+    const a = new URL(u);
+    const s = a.search, h = a.hash;
+    a.hash = ''; a.search = '';
+    return '/p/' + encodeURIComponent(a.href) + s + h;
+  }
+  function go(v) {
+    let s = String(v || '').trim();
+    if (!s) return;
+    if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+    location.assign(encUrl(s));
+  }
+  document.getElementById('go').addEventListener('click', function () { go(document.getElementById('url').value); });
+  document.getElementById('url').addEventListener('keydown', function (e) { if (e.key === 'Enter') go(this.value); });
+
+  const sites = ['Google', 'DuckDuckGo', 'Wikipedia', 'YouTube', 'Reddit', 'GitHub', 'Twitter'];
+  const chips = document.getElementById('chips');
+  sites.forEach(function (name) {
+    const d = document.createElement('div');
+    d.className = 'chip';
+    d.textContent = name;
+    d.addEventListener('click', function () { go('https://www.' + name.toLowerCase().replace('duckduckgo', 'duckduckgo') + '.com'); });
+    chips.appendChild(d);
+  });
+  // fix special domains
+  chips.children[1].onclick = function () { go('https://duckduckgo.com'); };
+  chips.children[6].onclick = function () { go('https://twitter.com'); };
+</script>
+</body>
+</html>
